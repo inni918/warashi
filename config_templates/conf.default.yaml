@@ -172,7 +172,7 @@ character_config:
 
   # === Automatic Speech Recognition ===
   asr_config:
-    # speech to text model options: 'faster_whisper', 'whisper_cpp', 'whisper', 'azure_asr', 'fun_asr', 'groq_whisper_asr', 'sherpa_onnx_asr'
+    # speech to text model options: 'faster_whisper', 'mlx_whisper', 'whisper_cpp', 'whisper', 'azure_asr', 'fun_asr', 'groq_whisper_asr', 'sherpa_onnx_asr'
     asr_model: 'sherpa_onnx_asr'
 
     azure_asr:
@@ -188,6 +188,11 @@ character_config:
       device: 'auto' # cpu, cuda, or auto. faster-whisper doesn't support mps
       compute_type: 'int8'
       prompt: '' # You can put a prompt here to help the model understand the context of the audio
+
+    # Apple silicon only. Install with pip install mlx-whisper, then set asr_model to 'mlx_whisper'.
+    mlx_whisper:
+      model_path: 'mlx-community/whisper-tiny' # Local directory or Hugging Face repository
+      language: # en, zh, or leave blank for auto-detection
 
     whisper_cpp:
       # all available models are listed on https://abdeladim-s.github.io/pywhispercpp/#pywhispercpp.constants.AVAILABLE_MODELS

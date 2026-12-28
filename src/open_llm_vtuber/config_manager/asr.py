@@ -62,6 +62,24 @@ class FasterWhisperConfig(I18nMixin):
     }
 
 
+class MLXWhisperConfig(I18nMixin):
+    """Configuration for the optional Apple silicon ASR engine."""
+
+    model_path: str = Field("mlx-community/whisper-tiny", alias="model_path")
+    language: str | None = Field(None, alias="language")
+
+    DESCRIPTIONS: ClassVar[dict[str, Description]] = {
+        "model_path": Description(
+            en="MLX Whisper model directory or Hugging Face repository",
+            zh="MLX Whisper 模型目录或 Hugging Face 仓库",
+        ),
+        "language": Description(
+            en="Language code (e.g. en or zh). Leave blank for auto-detection.",
+            zh="语言代码（如 en 或 zh），留空以自动检测。",
+        ),
+    }
+
+
 class WhisperCPPConfig(I18nMixin):
     """Configuration for WhisperCPP ASR."""
 
@@ -319,6 +337,7 @@ class ASRConfig(I18nMixin):
 
     asr_model: Literal[
         "faster_whisper",
+        "mlx_whisper",
         "whisper_cpp",
         "whisper",
         "azure_asr",
@@ -328,6 +347,9 @@ class ASRConfig(I18nMixin):
     ] = Field(..., alias="asr_model")
     azure_asr: Optional[AzureASRConfig] = Field(None, alias="azure_asr")
     faster_whisper: Optional[FasterWhisperConfig] = Field(None, alias="faster_whisper")
+    mlx_whisper: MLXWhisperConfig = Field(
+        default_factory=MLXWhisperConfig, alias="mlx_whisper"
+    )
     whisper_cpp: Optional[WhisperCPPConfig] = Field(None, alias="whisper_cpp")
     whisper: Optional[WhisperConfig] = Field(None, alias="whisper")
     fun_asr: Optional[FunASRConfig] = Field(None, alias="fun_asr")
@@ -345,6 +367,9 @@ class ASRConfig(I18nMixin):
         "azure_asr": Description(en="Configuration for Azure ASR", zh="Azure ASR 配置"),
         "faster_whisper": Description(
             en="Configuration for Faster Whisper", zh="Faster Whisper 配置"
+        ),
+        "mlx_whisper": Description(
+            en="Configuration for MLX Whisper", zh="MLX Whisper 配置"
         ),
         "whisper_cpp": Description(
             en="Configuration for WhisperCPP", zh="WhisperCPP 配置"

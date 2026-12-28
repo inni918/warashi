@@ -171,7 +171,7 @@ character_config:
 
   # === 自动语音识别 ===
   asr_config:
-    # 语音转文本模型选项：'faster_whisper', 'whisper_cpp', 'whisper', 'azure_asr', 'fun_asr', 'groq_whisper_asr', 'sherpa_onnx_asr'
+    # 语音转文本模型选项：'faster_whisper', 'mlx_whisper', 'whisper_cpp', 'whisper', 'azure_asr', 'fun_asr', 'groq_whisper_asr', 'sherpa_onnx_asr'
     asr_model: 'sherpa_onnx_asr' # 使用的语音识别模型
 
     azure_asr:
@@ -187,6 +187,11 @@ character_config:
       device: 'auto' # 设备，cpu、cuda 或 auto。faster-whisper 不支持 mps
       compute_type: 'int8'
       prompt: '' # 提示词，用于辅助生成正确的文本
+
+    # 仅适用于 Apple 芯片。用 pip install mlx-whisper 安装后，将 asr_model 设为 'mlx_whisper'。
+    mlx_whisper:
+      model_path: 'mlx-community/whisper-tiny' # 本地目录或 Hugging Face 仓库
+      language: # en、zh 或留空自动检测
 
     whisper_cpp:
       # 所有可用模型都列在 https://abdeladim-s.github.io/pywhispercpp/#pywhispercpp.constants.AVAILABLE_MODELS
