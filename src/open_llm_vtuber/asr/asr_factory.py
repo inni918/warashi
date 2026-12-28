@@ -16,6 +16,13 @@ class ASRFactory:
                 compute_type=kwargs.get("compute_type"),
                 prompt=kwargs.get("prompt", None),
             )
+        elif system_name == "mlx_whisper":
+            # Import at setup so init_asr can fall back to Sherpa if MLX is missing.
+            from mlx_whisper import transcribe
+
+            from .mlx_whisper_asr import VoiceRecognition as MLXWhisperASR
+
+            return MLXWhisperASR(transcribe, **kwargs)
         elif system_name == "whisper_cpp":
             from .whisper_cpp_asr import VoiceRecognition as WhisperCPPASR
 
